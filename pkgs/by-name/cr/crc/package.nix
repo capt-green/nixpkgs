@@ -8,16 +8,16 @@
 }:
 
 let
-  openShiftVersion = "4.19.3";
-  okdVersion = "4.19.0-okd-scos.1";
-  microshiftVersion = "4.19.0";
+  openShiftVersion = "4.20.5";
+  okdVersion = "4.20.0-okd-scos.11";
+  microshiftVersion = "4.20.0";
   writeKey = "$(MODULEPATH)/pkg/crc/segment.WriteKey=cvpHsNcmGCJqVzf6YxrSnVlwFSAZaYtp";
-  gitCommit = "a6f712ab378699f42208db01a49a9ec96887bede";
-  gitHash = "sha256-Iw+pR7BUj3geNa6rWIPtTTFCLWcIsADTmlPBCgFcKa0=";
+  gitCommit = "ae41f68e34a463bfb6a72dc06c51f2b809c99724";
+  gitHash = "sha256-O8O3O+RoBieOdsAqLAomZ2lPIHEta6j2yhNOfXwtrVA=";
 in
 buildGoModule (finalAttrs: {
   pname = "crc";
-  version = "2.53.0";
+  version = "2.57.0";
 
   src = fetchFromGitHub {
     owner = "crc-org";

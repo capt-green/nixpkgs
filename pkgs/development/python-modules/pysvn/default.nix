@@ -4,7 +4,6 @@
   buildPythonPackage,
   fetchurl,
   python,
-  pythonAtLeast,
   apr,
   aprutil,
   bash,
@@ -17,8 +16,6 @@ buildPythonPackage rec {
   pname = "pysvn";
   version = "1.9.23";
   pyproject = false;
-
-  disabled = pythonAtLeast "3.13";
 
   src = fetchurl {
     url = "mirror://sourceforge/project/pysvn/pysvn/V${version}/pysvn-${version}.tar.gz";
@@ -71,11 +68,11 @@ buildPythonPackage rec {
     rm -v $out/share/doc/pysvn-${version}/generate_cpp_docs_from_html_docs.py
   '';
 
-  meta = with lib; {
+  meta = {
     description = "Python bindings for Subversion";
     homepage = "https://pysvn.sourceforge.io/";
-    license = licenses.asl20;
-    maintainers = with maintainers; [ dotlambda ];
+    license = lib.licenses.asl20;
+    maintainers = with lib.maintainers; [ dotlambda ];
     # g++: command not found
     broken = stdenv.hostPlatform.isDarwin;
   };

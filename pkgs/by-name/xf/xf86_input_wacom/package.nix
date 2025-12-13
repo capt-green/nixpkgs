@@ -21,13 +21,13 @@
 
 stdenv.mkDerivation rec {
   pname = "xf86-input-wacom";
-  version = "1.2.3";
+  version = "1.2.4";
 
   src = fetchFromGitHub {
     owner = "linuxwacom";
     repo = "xf86-input-wacom";
     rev = "xf86-input-wacom-${version}";
-    sha256 = "sha256-0eDik4fhsg1HAL6lCZMll/0VAghpzMSHY0RoKxSOIbc=";
+    sha256 = "sha256-12m9PL28NnqIwNpGHOFqjJaNrzBaagdG3Sp/jSLpgkE=";
   };
 
   nativeBuildInputs = [
@@ -59,11 +59,11 @@ stdenv.mkDerivation rec {
     "--with-xorg-conf-dir=${placeholder "out"}/share/X11/xorg.conf.d"
   ];
 
-  meta = with lib; {
-    maintainers = with maintainers; [ moni ];
+  meta = {
+    maintainers = with lib.maintainers; [ moni ];
     description = "Wacom digitizer driver for X11";
     homepage = "https://linuxwacom.sourceforge.net";
-    license = licenses.gpl2Only;
-    platforms = platforms.linux; # Probably, works with other unixes as well
+    license = lib.licenses.gpl2Only;
+    platforms = lib.platforms.linux; # Probably, works with other unixes as well
   };
 }

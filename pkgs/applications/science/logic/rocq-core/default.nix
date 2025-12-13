@@ -23,6 +23,7 @@ let
 
   release = {
     "9.0.0".sha256 = "sha256-GRwYSvrJGiPD+I82gLOgotb+8Ra5xHZUJGcNwxWqZkU=";
+    "9.0.1".sha256 = "sha256-gRgQhFiYvGR/Z46TmTl1bgN9O32nifxQGdrzfw0WHrk=";
     "9.1.0".sha256 = "sha256-+QL7I1/0BfT87n7lSaOmpHj2jJuDB4idWhAxwzvVQOE=";
   };
   releaseRev = v: "V${v}";
@@ -161,7 +162,7 @@ let
       runHook postInstall
     '';
 
-    meta = with lib; {
+    meta = {
       description = "Rocq Prover";
       longDescription = ''
         The Rocq Prover is an interactive theorem prover, or proof assistant. It provides
@@ -170,15 +171,15 @@ let
         semi-interactive development of machine-checked proofs.
       '';
       homepage = "https://rocq-prover.org";
-      license = licenses.lgpl21;
+      license = lib.licenses.lgpl21;
       branch = rocq-version;
-      maintainers = with maintainers; [
+      maintainers = with lib.maintainers; [
         proux01
         roconnor
         vbgl
         Zimmi48
       ];
-      platforms = platforms.unix;
+      platforms = lib.platforms.unix;
       mainProgram = "rocq";
     };
   };

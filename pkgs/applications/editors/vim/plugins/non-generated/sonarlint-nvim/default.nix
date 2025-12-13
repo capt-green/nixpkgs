@@ -6,13 +6,13 @@
 }:
 vimUtils.buildVimPlugin {
   pname = "sonarlint.nvim";
-  version = "0-unstable-2025-08-02";
+  version = "0-unstable-2025-12-01";
 
   src = fetchFromGitLab {
     owner = "schrieveslaach";
     repo = "sonarlint.nvim";
-    rev = "5c3e0bb647be90cec844022991f33d50b6838964";
-    hash = "sha256-lER6vBhiLK8/S2iJOc4jaDUMqkc9d2VLcj3GqbiZANs=";
+    rev = "36f4fcee5b0cd3ddae1aa10225ddf40100dbb6a4";
+    hash = "sha256-UhCb7Glxsd/byGRQ6eLK0dAQHNuShWzJMCxM+RkhFyw=";
   };
 
   passthru.updateScript = nix-update-script {

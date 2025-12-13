@@ -1,6 +1,7 @@
 {
   lib,
   fetchFromGitHub,
+  fetchpatch,
   mkDerivation,
   stdenv,
   SDL2,
@@ -38,6 +39,12 @@ mkDerivation rec {
     ./fix-web-path.patch
     # disable update notifications since the end user can't simply download the release artifacts to update
     ./disable-update-notifications.patch
+
+    # cmake 4 compatibility
+    (fetchpatch {
+      url = "https://github.com/jellyfin/jellyfin-media-player/commit/6c5c603a1db489872832ed560581d98fdee89d6f.patch";
+      hash = "sha256-Blq7y7kOygbZ6uKxPJl9aDXJWqhE0jnM5GNEAwyQEA0=";
+    })
   ];
 
   buildInputs = [
@@ -82,10 +89,10 @@ mkDerivation rec {
     ln -s "$out/Applications/Jellyfin Media Player.app/Contents/MacOS/Jellyfin Media Player" $out/bin/jellyfinmediaplayer
   '';
 
-  meta = with lib; {
+  meta = {
     homepage = "https://github.com/jellyfin/jellyfin-media-player";
     description = "Jellyfin Desktop Client based on Plex Media Player";
-    license = with licenses; [
+    license = with lib.licenses; [
       gpl2Only
       mit
     ];
@@ -95,7 +102,7 @@ mkDerivation rec {
       "aarch64-darwin"
       "x86_64-darwin"
     ];
-    maintainers = with maintainers; [
+    maintainers = with lib.maintainers; [
       jojosch
       kranzes
       paumr

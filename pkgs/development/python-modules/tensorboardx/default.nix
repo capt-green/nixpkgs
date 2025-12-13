@@ -19,14 +19,14 @@
 
 buildPythonPackage rec {
   pname = "tensorboardx";
-  version = "2.6.2";
+  version = "2.6.2.2";
   format = "setuptools";
 
   src = fetchFromGitHub {
     owner = "lanpa";
     repo = "tensorboardX";
     tag = "v${version}";
-    hash = "sha256-m7RLDOMuRNLacnIudptBGjhcTlMk8+v/onz6Amqxb90=";
+    hash = "sha256-4eMkjya0B+r/DMQobeFJCfYHwnTOWrb+aNkkW2XvoqY=";
   };
 
   nativeBuildInputs = [
@@ -75,16 +75,16 @@ buildPythonPackage rec {
     "tests/test_record_writer.py"
   ];
 
-  meta = with lib; {
+  meta = {
     description = "Library for writing tensorboard-compatible logs";
     homepage = "https://tensorboardx.readthedocs.io";
     downloadPage = "https://github.com/lanpa/tensorboardX";
     changelog = "https://github.com/lanpa/tensorboardX/blob/${src.rev}/HISTORY.rst";
-    license = licenses.mit;
-    maintainers = with maintainers; [
+    license = lib.licenses.mit;
+    maintainers = with lib.maintainers; [
       lebastr
       akamaus
     ];
-    platforms = platforms.all;
+    platforms = lib.platforms.all;
   };
 }

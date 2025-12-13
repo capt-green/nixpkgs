@@ -2,7 +2,7 @@
 # Do not edit!
 
 {
-  version = "2025.9.3";
+  version = "2025.12.2";
   components = {
     "3_day_blinds" =
       ps: with ps; [
@@ -55,6 +55,10 @@
       ];
     "actiontec" =
       ps: with ps; [
+      ];
+    "actron_air" =
+      ps: with ps; [
+        actron-neo-api
       ];
     "adax" =
       ps: with ps; [
@@ -111,6 +115,10 @@
     "airnow" =
       ps: with ps; [
         pyairnow
+      ];
+    "airobot" =
+      ps: with ps; [
+        pyairobotrest
       ];
     "airos" =
       ps: with ps; [
@@ -264,6 +272,10 @@
     "anel_pwrctrl" =
       ps: with ps; [
         anel-pwrctrl-homeassistant
+      ];
+    "anglian_water" =
+      ps: with ps; [
+        pyanglianwater
       ];
     "anova" =
       ps: with ps; [
@@ -535,6 +547,10 @@
       ps: with ps; [
         azure-storage-blob
       ];
+    "backblaze_b2" =
+      ps: with ps; [
+        b2sdk
+      ];
     "backup" =
       ps: with ps; [
         aiohasupervisor
@@ -714,11 +730,6 @@
         pyspeex-noise
         zeroconf
       ];
-    "bluetooth_tracker" =
-      ps: with ps; [
-        bt-proximity
-        pybluez
-      ];
     "bmw_connected_drive" =
       ps:
       with ps;
@@ -840,6 +851,7 @@
       ps: with ps; [
         caldav
         icalendar
+        vobject
       ];
     "calendar" =
       ps: with ps; [
@@ -907,6 +919,7 @@
       ];
     "citybikes" =
       ps: with ps; [
+        python-citybikes
       ];
     "clementine" =
       ps: with ps; [
@@ -984,6 +997,10 @@
       ps: with ps; [
         numpy
       ];
+    "compit" =
+      ps: with ps; [
+        compit-inext-api
+      ];
     "concord232" =
       ps: with ps; [
         concord232
@@ -1017,6 +1034,9 @@
       ps: with ps; [
         pycoolmasternet-async
       ];
+    "cosori" =
+      ps: with ps; [
+      ];
     "counter" =
       ps: with ps; [
       ];
@@ -1045,12 +1065,12 @@
         crownstone-uart
         pyserial
       ];
-    "cups" =
-      ps: with ps; [
-        pycups
-      ];
     "currencylayer" =
       ps: with ps; [
+      ];
+    "cync" =
+      ps: with ps; [
+        pycync
       ];
     "dacia" =
       ps: with ps; [
@@ -1090,10 +1110,6 @@
       ps: with ps; [
         pydeconz
       ];
-    "decora" =
-      ps: with ps; [
-        bluepy
-      ]; # missing inputs: decora
     "decora_wifi" =
       ps: with ps; [
         decora-wifi
@@ -1117,6 +1133,7 @@
         cached-ipaddress
         cronsim
         dbus-fast
+        file-read-backwards
         fnv-hash-fast
         go2rtc-client
         ha-ffmpeg
@@ -1237,14 +1254,6 @@
       ps: with ps; [
         pydiscovergy
       ];
-    "dlib_face_detect" =
-      ps: with ps; [
-        face-recognition
-      ];
-    "dlib_face_identify" =
-      ps: with ps; [
-        face-recognition
-      ];
     "dlink" =
       ps: with ps; [
         pyw215
@@ -1263,10 +1272,6 @@
     "dnsip" =
       ps: with ps; [
         aiodns
-      ];
-    "dominos" =
-      ps: with ps; [
-        pizzapi
       ];
     "doods" =
       ps: with ps; [
@@ -1319,6 +1324,10 @@
         aiohasupervisor
         dropmqttapi
         paho-mqtt
+      ];
+    "droplet" =
+      ps: with ps; [
+        pydroplet
       ];
     "dsmr" =
       ps: with ps; [
@@ -1407,13 +1416,6 @@
       ps: with ps; [
         aioecowitt
       ];
-    "eddystone_temperature" =
-      ps:
-      with ps;
-      [
-        beacontools
-      ]
-      ++ beacontools.optional-dependencies.scan;
     "edimax" =
       ps: with ps; [
         pyedimax
@@ -1437,6 +1439,10 @@
     "eight_sleep" =
       ps: with ps; [
       ];
+    "ekeybionyx" =
+      ps: with ps; [
+        ekey-bionyxpy
+      ];
     "electrasmart" =
       ps: with ps; [
         pyelectra
@@ -1448,6 +1454,7 @@
     "elevenlabs" =
       ps: with ps; [
         elevenlabs
+        sentence-stream
       ];
     "elgato" =
       ps: with ps; [
@@ -1519,6 +1526,10 @@
         psutil-home-assistant
         sqlalchemy
       ];
+    "energyid" =
+      ps: with ps; [
+        energyid-webhooks
+      ];
     "energyzero" =
       ps: with ps; [
         energyzero
@@ -1526,9 +1537,6 @@
     "enigma2" =
       ps: with ps; [
         openwebifpy
-      ];
-    "enmax" =
-      ps: with ps; [
       ];
     "enocean" =
       ps: with ps; [
@@ -1623,6 +1631,10 @@
         pyserial
         pyspeex-noise
         zeroconf
+      ];
+    "essent" =
+      ps: with ps; [
+        essent-dynamic-pricing
       ];
     "etherscan" =
       ps: with ps; [
@@ -1743,12 +1755,19 @@
         psutil-home-assistant
         sqlalchemy
       ];
+    "fing" =
+      ps: with ps; [
+      ]; # missing inputs: fing_agent_api
     "fints" =
       ps: with ps; [
         fints
       ];
     "fire_tv" =
       ps: with ps; [
+      ];
+    "firefly_iii" =
+      ps: with ps; [
+        pyfirefly
       ];
     "fireservicerota" =
       ps: with ps; [
@@ -1815,10 +1834,6 @@
     "flic" =
       ps: with ps; [
         pyflic
-      ];
-    "flick_electric" =
-      ps: with ps; [
-        pyflick
       ];
     "flipr" =
       ps: with ps; [
@@ -2084,6 +2099,9 @@
         ical
         oauth2client
       ];
+    "google_air_quality" =
+      ps: with ps; [
+      ]; # missing inputs: google_air_quality_api
     "google_assistant" =
       ps: with ps; [
         aiohasupervisor
@@ -2105,9 +2123,6 @@
         cronsim
         python-google-drive-api
         securetar
-      ];
-    "google_gemini" =
-      ps: with ps; [
       ];
     "google_generative_ai_conversation" =
       ps: with ps; [
@@ -2150,6 +2165,10 @@
     "google_travel_time" =
       ps: with ps; [
         google-maps-routing
+      ];
+    "google_weather" =
+      ps: with ps; [
+        python-google-weather-api
       ];
     "google_wifi" =
       ps: with ps; [
@@ -2216,9 +2235,6 @@
       ps: with ps; [
         growattserver
       ];
-    "gstreamer" =
-      ps: with ps; [
-      ]; # missing inputs: gstreamer-player
     "gtfs" =
       ps: with ps; [
         pygtfs
@@ -2231,6 +2247,9 @@
       ps: with ps; [
         habiticalib
       ];
+    "hanna" =
+      ps: with ps; [
+      ]; # missing inputs: hanna-cloud
     "hardkernel" =
       ps: with ps; [
         aiohasupervisor
@@ -2351,17 +2370,30 @@
       ps: with ps; [
         aiohasupervisor
       ];
+    "homeassistant_connect_zbt2" =
+      ps: with ps; [
+        aiohasupervisor
+        aiousbwatcher
+        ha-silabs-firmware-client
+        psutil-home-assistant
+        pyserial
+        universal-silabs-flasher
+      ];
     "homeassistant_green" =
       ps: with ps; [
         aiohasupervisor
+        aiousbwatcher
         ha-silabs-firmware-client
         psutil-home-assistant
+        pyserial
         universal-silabs-flasher
       ];
     "homeassistant_hardware" =
       ps: with ps; [
         aiohasupervisor
+        aiousbwatcher
         ha-silabs-firmware-client
+        pyserial
         universal-silabs-flasher
       ];
     "homeassistant_sky_connect" =
@@ -2376,8 +2408,10 @@
     "homeassistant_yellow" =
       ps: with ps; [
         aiohasupervisor
+        aiousbwatcher
         ha-silabs-firmware-client
         psutil-home-assistant
+        pyserial
         universal-silabs-flasher
       ];
     "homee" =
@@ -2462,12 +2496,38 @@
     "huawei_lte" =
       ps: with ps; [
         huawei-lte-api
-        stringcase
         url-normalize
       ];
     "hue" =
       ps: with ps; [
         aiohue
+      ];
+    "hue_ble" =
+      ps: with ps; [
+        aioesphomeapi
+        aiohasupervisor
+        aioruuvigateway
+        aioshelly
+        aiousbwatcher
+        bleak
+        bleak-esphome
+        bleak-retry-connector
+        bluetooth-adapters
+        bluetooth-auto-recovery
+        bluetooth-data-tools
+        dbus-fast
+        esphome-dashboard-api
+        ha-ffmpeg
+        habluetooth
+        hassil
+        home-assistant-intents
+        hueble
+        ifaddr
+        mutagen
+        pymicro-vad
+        pyserial
+        pyspeex-noise
+        zeroconf
       ];
     "huisbaasje" =
       ps: with ps; [
@@ -2688,6 +2748,12 @@
     "indianamichiganpower" =
       ps: with ps; [
       ];
+    "inels" =
+      ps: with ps; [
+        aiohasupervisor
+        elkoep-aio-mqtt
+        paho-mqtt
+      ];
     "influxdb" =
       ps: with ps; [
         influxdb
@@ -2803,6 +2869,10 @@
     "irish_rail_transport" =
       ps: with ps; [
         pyirishrail
+      ];
+    "irm_kmi" =
+      ps: with ps; [
+        irm-kmi-api
       ];
     "iron_os" =
       ps: with ps; [
@@ -2963,9 +3033,6 @@
     "kentuckypower" =
       ps: with ps; [
       ];
-    "keyboard" =
-      ps: with ps; [
-      ]; # missing inputs: pyuserinput
     "keyboard_remote" =
       ps: with ps; [
         asyncinotify
@@ -3035,6 +3102,9 @@
       ps: with ps; [
         konnected
       ];
+    "konnected_esphome" =
+      ps: with ps; [
+      ];
     "kostal_plenticore" =
       ps: with ps; [
         pykoplenti
@@ -3077,6 +3147,9 @@
     "kwb" =
       ps: with ps; [
         pykwb
+      ];
+    "labs" =
+      ps: with ps; [
       ];
     "lacrosse" =
       ps: with ps; [
@@ -3252,6 +3325,10 @@
       ps: with ps; [
         thinqconnect
       ];
+    "libre_hardware_monitor" =
+      ps: with ps; [
+        librehardwaremonitor-api
+      ];
     "lidarr" =
       ps: with ps; [
         aiopyarr
@@ -3304,9 +3381,6 @@
     "linx" =
       ps: with ps; [
       ];
-    "lirc" =
-      ps: with ps; [
-      ]; # missing inputs: python-lirc
     "litejet" =
       ps: with ps; [
         pylitejet
@@ -3394,6 +3468,10 @@
       ps: with ps; [
         luftdaten
       ];
+    "lunatone" =
+      ps: with ps; [
+        lunatone-rest-api-client
+      ];
     "lupusec" =
       ps: with ps; [
         lupupy
@@ -3452,6 +3530,7 @@
       ];
     "matrix" =
       ps: with ps; [
+        aiofiles
         matrix-nio
         pillow
       ];
@@ -3587,6 +3666,10 @@
     "meteo_france" =
       ps: with ps; [
         meteofrance-api
+      ];
+    "meteo_lt" =
+      ps: with ps; [
+        meteo-lt-pkg
       ];
     "meteoalarm" =
       ps: with ps; [
@@ -3859,6 +3942,9 @@
       ps: with ps; [
         mutesync
       ];
+    "mvglive" =
+      ps: with ps; [
+      ]; # missing inputs: mvg
     "my" =
       ps: with ps; [
         home-assistant-frontend
@@ -3916,6 +4002,9 @@
         nsapi
       ];
     "neff" =
+      ps: with ps; [
+      ];
+    "neo" =
       ps: with ps; [
       ];
     "ness_alarm" =
@@ -4013,6 +4102,10 @@
     "nina" =
       ps: with ps; [
         pynina
+      ];
+    "nintendo_parental_controls" =
+      ps: with ps; [
+        pynintendoparental
       ];
     "nissan_leaf" =
       ps: with ps; [
@@ -4185,7 +4278,7 @@
       ];
     "onewire" =
       ps: with ps; [
-        pyownet
+        aio-ownet
       ];
     "onkyo" =
       ps: with ps; [
@@ -4248,6 +4341,10 @@
     "openhome" =
       ps: with ps; [
         openhomedevice
+      ];
+    "openrgb" =
+      ps: with ps; [
+        openrgb-python
       ];
     "opensensemap" =
       ps: with ps; [
@@ -4409,10 +4506,6 @@
       ps: with ps; [
         panasonic-viera
       ];
-    "pandora" =
-      ps: with ps; [
-        pexpect
-      ];
     "panel_custom" =
       ps: with ps; [
         home-assistant-frontend
@@ -4544,7 +4637,6 @@
       ];
     "plum_lightpad" =
       ps: with ps; [
-        plumlightpad
       ];
     "pocketcasts" =
       ps: with ps; [
@@ -4561,6 +4653,10 @@
     "poolsense" =
       ps: with ps; [
         poolsense
+      ];
+    "portainer" =
+      ps: with ps; [
+        pyportainer
       ];
     "portlandgeneral" =
       ps: with ps; [
@@ -4653,6 +4749,7 @@
       ];
     "prowl" =
       ps: with ps; [
+        prowlpy
       ];
     "proximity" =
       ps: with ps; [
@@ -5056,12 +5153,15 @@
       ps: with ps; [
         boto3
       ];
+    "route_b_smart_meter" =
+      ps: with ps; [
+        aiousbwatcher
+        momonga
+        pyserial
+      ];
     "rova" =
       ps: with ps; [
         rova
-      ];
-    "rpi_camera" =
-      ps: with ps; [
       ];
     "rpi_power" =
       ps: with ps; [
@@ -5162,6 +5262,9 @@
       ps: with ps; [
         satel-integra
       ];
+    "saunum" =
+      ps: with ps; [
+      ]; # missing inputs: pysaunum
     "scene" =
       ps: with ps; [
       ];
@@ -5353,6 +5456,13 @@
       ps: with ps; [
         sfrbox-api
       ];
+    "sftp_storage" =
+      ps: with ps; [
+        aiohasupervisor
+        asyncssh
+        cronsim
+        securetar
+      ];
     "sharkiq" =
       ps: with ps; [
         sharkiq
@@ -5451,6 +5561,7 @@
       ];
     "slack" =
       ps: with ps; [
+        aiofiles
         slack-sdk
       ];
     "sleep_as_android" =
@@ -5520,10 +5631,6 @@
       ps: with ps; [
         pysmlight
       ];
-    "sms" =
-      ps: with ps; [
-        python-gammu
-      ];
     "smtp" =
       ps: with ps; [
       ];
@@ -5533,11 +5640,6 @@
     "snapcast" =
       ps: with ps; [
         snapcast
-      ];
-    "snips" =
-      ps: with ps; [
-        aiohasupervisor
-        paho-mqtt
       ];
     "snmp" =
       ps: with ps; [
@@ -5577,7 +5679,10 @@
     "solaredge" =
       ps: with ps; [
         aiosolaredge
-        stringcase
+        fnv-hash-fast
+        psutil-home-assistant
+        solaredge-web
+        sqlalchemy
       ];
     "solaredge_local" =
       ps: with ps; [
@@ -5613,6 +5718,7 @@
     "sonos" =
       ps: with ps; [
         async-upnp-client
+        defusedxml
         ifaddr
         plexapi
         plexauth
@@ -5742,6 +5848,10 @@
       ];
     "sun" =
       ps: with ps; [
+      ];
+    "sunricher_dali" =
+      ps: with ps; [
+        pysrdaligateway
       ];
     "sunweg" =
       ps: with ps; [
@@ -5952,13 +6062,6 @@
     "template" =
       ps: with ps; [
       ];
-    "tensorflow" =
-      ps: with ps; [
-        numpy
-        pillow
-        pycocotools
-        tensorflow
-      ]; # missing inputs: tf-models-official
     "tesla_fleet" =
       ps: with ps; [
         tesla-fleet-api
@@ -6145,7 +6248,8 @@
         dbus-fast
         habluetooth
         pyserial
-      ]; # missing inputs: togrill-bluetooth
+        togrill-bluetooth
+      ];
     "tolo" =
       ps: with ps; [
         tololib
@@ -6213,7 +6317,6 @@
     "traccar" =
       ps: with ps; [
         pytraccar
-        stringcase
       ];
     "traccar_server" =
       ps: with ps; [
@@ -6382,6 +6485,12 @@
       ps: with ps; [
         pyuptimerobot
       ];
+    "usage_prediction" =
+      ps: with ps; [
+        fnv-hash-fast
+        psutil-home-assistant
+        sqlalchemy
+      ];
     "usb" =
       ps: with ps; [
         aiousbwatcher
@@ -6404,6 +6513,9 @@
         pytrydan
       ];
     "vacuum" =
+      ps: with ps; [
+      ];
+    "vagner_pool" =
       ps: with ps; [
       ];
     "vallox" =
@@ -6465,6 +6577,36 @@
       ps: with ps; [
         pyvicare
       ];
+    "victron_ble" =
+      ps: with ps; [
+        aioesphomeapi
+        aiohasupervisor
+        aioruuvigateway
+        aioshelly
+        aiousbwatcher
+        bleak
+        bleak-esphome
+        bleak-retry-connector
+        bluetooth-adapters
+        bluetooth-auto-recovery
+        bluetooth-data-tools
+        dbus-fast
+        esphome-dashboard-api
+        ha-ffmpeg
+        habluetooth
+        hassil
+        home-assistant-intents
+        ifaddr
+        mutagen
+        pymicro-vad
+        pyserial
+        pyspeex-noise
+        zeroconf
+      ]; # missing inputs: victron-ble-ha-parser
+    "victron_remote_monitoring" =
+      ps: with ps; [
+        victron-vrm
+      ];
     "vilfo" =
       ps: with ps; [
         vilfo-api-client
@@ -6517,11 +6659,6 @@
       ];
     "volvooncall" =
       ps: with ps; [
-        volvooncall
-      ];
-    "vultr" =
-      ps: with ps; [
-        vultr
       ];
     "w800rf32" =
       ps: with ps; [
@@ -6552,10 +6689,6 @@
     "watergate" =
       ps: with ps; [
         watergate-local-api
-      ];
-    "watson_iot" =
-      ps: with ps; [
-        ibmiotf
       ];
     "watttime" =
       ps: with ps; [
@@ -6698,7 +6831,7 @@
       ];
     "xbox" =
       ps: with ps; [
-        xbox-webapi
+        python-xbox
       ];
     "xeoma" =
       ps: with ps; [
@@ -6774,9 +6907,6 @@
         securetar
         yalexs
         yalexs-ble
-      ];
-    "yale_home" =
-      ps: with ps; [
       ];
     "yale_smart_alarm" =
       ps: with ps; [
@@ -6943,6 +7073,7 @@
     "acaia"
     "accuweather"
     "acmeda"
+    "actron_air"
     "adax"
     "adguard"
     "advantage_air"
@@ -6954,6 +7085,7 @@
     "airgradient"
     "airly"
     "airnow"
+    "airobot"
     "airos"
     "airq"
     "airthings"
@@ -6979,6 +7111,7 @@
     "android_ip_webcam"
     "androidtv"
     "androidtv_remote"
+    "anglian_water"
     "anova"
     "anthemav"
     "anthropic"
@@ -7016,6 +7149,7 @@
     "azure_devops"
     "azure_event_hub"
     "azure_storage"
+    "backblaze_b2"
     "backup"
     "baf"
     "balboa"
@@ -7067,6 +7201,8 @@
     "comfoconnect"
     "command_line"
     "compensation"
+    "compit"
+    "concord232"
     "config"
     "configurator"
     "control4"
@@ -7077,7 +7213,7 @@
     "cover"
     "cpuspeed"
     "crownstone"
-    "cups"
+    "cync"
     "daikin"
     "datadog"
     "date"
@@ -7103,8 +7239,6 @@
     "directv"
     "discord"
     "discovergy"
-    "dlib_face_detect"
-    "dlib_face_identify"
     "dlink"
     "dlna_dmr"
     "dlna_dms"
@@ -7114,6 +7248,7 @@
     "downloader"
     "dremel_3d_printer"
     "drop_connect"
+    "droplet"
     "dsmr"
     "dsmr_reader"
     "duckdns"
@@ -7129,11 +7264,11 @@
     "econet"
     "ecovacs"
     "ecowitt"
-    "eddystone_temperature"
     "edl21"
     "efergy"
     "eheimdigital"
     "eight_sleep"
+    "ekeybionyx"
     "electrasmart"
     "electric_kiwi"
     "elevenlabs"
@@ -7149,6 +7284,7 @@
     "emulated_roku"
     "energenie_power_sockets"
     "energy"
+    "energyid"
     "energyzero"
     "enigma2"
     "enocean"
@@ -7160,6 +7296,7 @@
     "eq3btsmart"
     "escea"
     "esphome"
+    "essent"
     "eufylife_ble"
     "event"
     "everlights"
@@ -7180,6 +7317,7 @@
     "filesize"
     "filter"
     "fints"
+    "firefly_iii"
     "fireservicerota"
     "firmata"
     "fitbit"
@@ -7187,7 +7325,6 @@
     "fjaraskupan"
     "flexit_bacnet"
     "flic"
-    "flick_electric"
     "flipr"
     "flo"
     "flume"
@@ -7245,6 +7382,7 @@
     "google_tasks"
     "google_translate"
     "google_travel_time"
+    "google_weather"
     "google_wifi"
     "govee_ble"
     "govee_light_local"
@@ -7275,6 +7413,7 @@
     "home_connect"
     "homeassistant"
     "homeassistant_alerts"
+    "homeassistant_connect_zbt2"
     "homeassistant_green"
     "homeassistant_hardware"
     "homeassistant_sky_connect"
@@ -7291,6 +7430,7 @@
     "http"
     "huawei_lte"
     "hue"
+    "hue_ble"
     "huisbaasje"
     "humidifier"
     "hunterdouglas_powerview"
@@ -7317,6 +7457,7 @@
     "immich"
     "improv_ble"
     "incomfort"
+    "inels"
     "influxdb"
     "inkbird"
     "input_boolean"
@@ -7337,6 +7478,7 @@
     "ipma"
     "ipp"
     "iqvia"
+    "irm_kmi"
     "iron_os"
     "isal"
     "iskra"
@@ -7366,6 +7508,7 @@
     "kostal_plenticore"
     "kraken"
     "kulersky"
+    "labs"
     "lacrosse_view"
     "lamarzocco"
     "lametric"
@@ -7383,6 +7526,7 @@
     "lg_netcast"
     "lg_soundbar"
     "lg_thinq"
+    "libre_hardware_monitor"
     "lidarr"
     "life360"
     "lifx"
@@ -7406,6 +7550,7 @@
     "loqed"
     "lovelace"
     "luftdaten"
+    "lunatone"
     "lupusec"
     "lutron"
     "lutron_caseta"
@@ -7435,6 +7580,7 @@
     "met"
     "met_eireann"
     "meteo_france"
+    "meteo_lt"
     "meteoclimatic"
     "metoffice"
     "mfi"
@@ -7487,6 +7633,7 @@
     "nanoleaf"
     "nasweb"
     "neato"
+    "nederlandse_spoorwegen"
     "ness_alarm"
     "nest"
     "netatmo"
@@ -7503,6 +7650,7 @@
     "nightscout"
     "niko_home_control"
     "nina"
+    "nintendo_parental_controls"
     "nmap_tracker"
     "nmbs"
     "no_ip"
@@ -7544,6 +7692,7 @@
     "opengarage"
     "openhardwaremonitor"
     "openhome"
+    "openrgb"
     "opensky"
     "opentherm_gw"
     "openuv"
@@ -7562,7 +7711,6 @@
     "p1_monitor"
     "palazzetti"
     "panasonic_viera"
-    "pandora"
     "panel_custom"
     "paperless_ngx"
     "peblar"
@@ -7587,6 +7735,7 @@
     "point"
     "pooldose"
     "poolsense"
+    "portainer"
     "powerfox"
     "powerwall"
     "private_ble_device"
@@ -7595,6 +7744,7 @@
     "progettihwsw"
     "prometheus"
     "prosegur"
+    "prowl"
     "proximity"
     "prusalink"
     "ps4"
@@ -7657,6 +7807,7 @@
     "romy"
     "roomba"
     "roon"
+    "route_b_smart_meter"
     "rova"
     "rpi_power"
     "rss_feed_template"
@@ -7668,6 +7819,7 @@
     "sabnzbd"
     "samsungtv"
     "sanix"
+    "satel_integra"
     "scene"
     "schedule"
     "schlage"
@@ -7689,6 +7841,7 @@
     "senz"
     "seventeentrack"
     "sfr_box"
+    "sftp_storage"
     "sharkiq"
     "shell_command"
     "shelly"
@@ -7717,10 +7870,8 @@
     "smarty"
     "smhi"
     "smlight"
-    "sms"
     "smtp"
     "snapcast"
-    "snips"
     "snmp"
     "snoo"
     "snooz"
@@ -7757,6 +7908,7 @@
     "subaru"
     "suez_water"
     "sun"
+    "sunricher_dali"
     "sunweg"
     "surepetcare"
     "swiss_public_transport"
@@ -7809,6 +7961,7 @@
     "tod"
     "todo"
     "todoist"
+    "togrill"
     "tolo"
     "tomato"
     "tomorrowio"
@@ -7848,6 +8001,7 @@
     "uptime"
     "uptime_kuma"
     "uptimerobot"
+    "usage_prediction"
     "usb"
     "usgs_earthquakes_feed"
     "utility_meter"
@@ -7865,6 +8019,7 @@
     "version"
     "vesync"
     "vicare"
+    "victron_remote_monitoring"
     "vilfo"
     "vizio"
     "vlc_telnet"
@@ -7874,7 +8029,6 @@
     "volumio"
     "volvo"
     "volvooncall"
-    "vultr"
     "wake_on_lan"
     "wake_word"
     "wallbox"

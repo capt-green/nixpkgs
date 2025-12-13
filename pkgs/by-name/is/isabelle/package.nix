@@ -228,7 +228,7 @@ stdenv.mkDerivation (finalAttrs: {
     ];
   };
 
-  meta = with lib; {
+  meta = {
     description = "Generic proof assistant";
 
     longDescription = ''
@@ -237,16 +237,16 @@ stdenv.mkDerivation (finalAttrs: {
       formulas in a logical calculus.
     '';
     homepage = "https://isabelle.in.tum.de/";
-    sourceProvenance = with sourceTypes; [
+    sourceProvenance = with lib.sourceTypes; [
       fromSource
       binaryNativeCode # source bundles binary dependencies
     ];
-    license = licenses.bsd3;
+    license = lib.licenses.bsd3;
     maintainers = [
-      maintainers.jwiegley
-      maintainers.jvanbruegge
+      lib.maintainers.jwiegley
+      lib.maintainers.jvanbruegge
     ];
-    platforms = platforms.unix;
+    platforms = lib.platforms.unix;
   };
 
   passthru.withComponents =
@@ -258,7 +258,7 @@ stdenv.mkDerivation (finalAttrs: {
     in
     symlinkJoin {
       name = "isabelle-with-components-${isabelle.version}";
-      paths = [ isabelle ] ++ (builtins.map (c: c.override { inherit isabelle; }) components);
+      paths = [ isabelle ] ++ (map (c: c.override { inherit isabelle; }) components);
 
       postBuild = ''
         rm $out/bin/*

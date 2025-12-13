@@ -20,7 +20,7 @@ rustPlatform.buildRustPackage rec {
   src = fetchFromGitHub {
     owner = "amber-lang";
     repo = "amber";
-    rev = version;
+    tag = version;
     hash = "sha256-N9G/2G8+vrpr1/K7XLwgW+X2oAyAaz4qvN+EbLOCU1Q=";
   };
 
@@ -69,15 +69,15 @@ rustPlatform.buildRustPackage rec {
     '';
   };
 
-  meta = with lib; {
+  meta = {
     description = "Programming language compiled to bash";
     homepage = "https://amber-lang.com";
-    license = licenses.gpl3Plus;
+    license = lib.licenses.gpl3Plus;
     mainProgram = "amber";
-    maintainers = with maintainers; [
+    maintainers = with lib.maintainers; [
       cafkafk
       aleksana
     ];
-    platforms = platforms.unix;
+    platforms = lib.platforms.unix;
   };
 }

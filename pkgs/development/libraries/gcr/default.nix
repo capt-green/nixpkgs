@@ -37,7 +37,7 @@ stdenv.mkDerivation rec {
   ];
 
   src = fetchurl {
-    url = "mirror://gnome/sources/${pname}/${lib.versions.majorMinor version}/${pname}-${version}.tar.xz";
+    url = "mirror://gnome/sources/gcr/${lib.versions.majorMinor version}/gcr-${version}.tar.xz";
     sha256 = "utEPPFU6DhhUZJq1nFskNNoiyhpUrmE48fU5YVZ+Grc=";
   };
 
@@ -64,7 +64,7 @@ stdenv.mkDerivation rec {
     libsecret
     openssh
   ]
-  ++ lib.optionals (systemdSupport) [
+  ++ lib.optionals systemdSupport [
     systemd
   ];
 
@@ -107,18 +107,18 @@ stdenv.mkDerivation rec {
 
   passthru = {
     updateScript = gnome.updateScript {
-      packageName = pname;
+      packageName = "gcr";
       freeze = true;
     };
   };
 
-  meta = with lib; {
-    platforms = platforms.unix;
-    teams = [ teams.gnome ];
+  meta = {
+    platforms = lib.platforms.unix;
+    teams = [ lib.teams.gnome ];
     description = "GNOME crypto services (daemon and tools)";
     mainProgram = "gcr-viewer";
     homepage = "https://gitlab.gnome.org/GNOME/gcr";
-    license = licenses.lgpl2Plus;
+    license = lib.licenses.lgpl2Plus;
 
     longDescription = ''
       GCR is a library for displaying certificates, and crypto UI, accessing

@@ -40,18 +40,18 @@ rustPlatform.buildRustPackage rec {
     "--lib"
   ];
 
-  postInstall = ''
+  postInstall = lib.optionalString (stdenv.buildPlatform.canExecute stdenv.hostPlatform) ''
     installShellCompletion --cmd novops \
       --bash <($out/bin/novops completion bash) \
       --fish <($out/bin/novops completion fish) \
       --zsh <($out/bin/novops completion zsh)
   '';
 
-  meta = with lib; {
+  meta = {
     description = "Cross-platform secret & config manager for development and CI environments";
     homepage = "https://github.com/PierreBeucher/novops";
-    license = licenses.lgpl3;
-    maintainers = with maintainers; [ pbeucher ];
+    license = lib.licenses.lgpl3;
+    maintainers = with lib.maintainers; [ pbeucher ];
     mainProgram = "novops";
   };
 }

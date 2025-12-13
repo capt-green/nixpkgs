@@ -1,5 +1,6 @@
 {
   lib,
+  stdenv,
   buildGoModule,
   fetchFromGitHub,
   installShellFiles,
@@ -26,14 +27,14 @@ buildGoModule rec {
 
   nativeBuildInputs = [ installShellFiles ];
 
-  postInstall = ''
+  postInstall = lib.optionalString (stdenv.buildPlatform.canExecute stdenv.hostPlatform) ''
     installShellCompletion --cmd zed \
       --bash <($out/bin/zed completion bash) \
       --fish <($out/bin/zed completion fish) \
       --zsh <($out/bin/zed completion zsh)
   '';
 
-  meta = with lib; {
+  meta = {
     changelog = "https://github.com/authzed/zed/releases/tag/${src.tag}";
     description = "Command line for managing SpiceDB";
     mainProgram = "zed";
@@ -42,8 +43,8 @@ buildGoModule rec {
       Google Zanzibar. zed is the command line client for SpiceDB.
     '';
     homepage = "https://authzed.com/";
-    license = licenses.asl20;
-    maintainers = with maintainers; [
+    license = lib.licenses.asl20;
+    maintainers = with lib.maintainers; [
       squat
       thoughtpolice
     ];

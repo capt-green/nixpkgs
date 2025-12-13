@@ -74,16 +74,16 @@ let
           inherit updateScript;
         };
 
-        meta = with lib; {
+        meta = {
           inherit description license mainProgram;
           homepage =
             if versionAtLeast finalAttrs.version "11" then
               "https://www.saxonica.com/products/latest.xml"
             else
               "https://www.saxonica.com/products/archive.xml";
-          sourceProvenance = with sourceTypes; [ binaryBytecode ];
-          maintainers = with maintainers; [ rvl ];
-          platforms = platforms.all;
+          sourceProvenance = with lib.sourceTypes; [ binaryBytecode ];
+          maintainers = with lib.maintainers; [ rvl ];
+          platforms = lib.platforms.all;
         };
       }
     );
@@ -189,11 +189,11 @@ in
 
   saxon_12-he = common rec {
     pname = "saxon-he";
-    version = "12.8";
+    version = "12.9";
     jar = "saxon-he-${version}";
     src = fetchurl {
       url = github.downloadUrl version;
-      hash = "sha256-K6hRrseSW4giCBgsSMk2IwIF1VjjNWNrvkZia9gANZg=";
+      hash = "sha256-8olb7zeUESxlChWL4nw5qG6IwXF+u44OiAZ9HwdjXRI=";
     };
     updateScript = github.updateScript version;
     description = "Processor for XSLT 3.0, XPath 3.1, and XQuery 3.1";

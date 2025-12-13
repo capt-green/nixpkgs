@@ -17,14 +17,14 @@
 
 buildPythonPackage rec {
   pname = "django-pydantic-field";
-  version = "0.3.13";
+  version = "0.4.0";
   pyproject = true;
 
   src = fetchFromGitHub {
     owner = "surenkov";
     repo = "django-pydantic-field";
     tag = "v${version}";
-    hash = "sha256-RxZxDQZdFiT67YcAQtf4t42XU3XfzT3KS7ZCyfHZUOs=";
+    hash = "sha256-A3P8s6XiMWE3Ob/w/PDiO7ppJG6ACXSX/fAEYCWper4=";
   };
 
   build-system = [ setuptools ];
@@ -49,11 +49,11 @@ buildPythonPackage rec {
     export DJANGO_SETTINGS_MODULE=tests.settings.django_test_settings
   '';
 
-  meta = with lib; {
+  meta = {
     changelog = "https://github.com/surenkov/django-pydantic-field/releases/tag/${src.tag}";
     description = "Django JSONField with Pydantic models as a Schema";
     homepage = "https://github.com/surenkov/django-pydantic-field";
     maintainers = with lib.maintainers; [ kiara ];
-    license = licenses.mit;
+    license = lib.licenses.mit;
   };
 }

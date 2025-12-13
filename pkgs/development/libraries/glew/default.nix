@@ -41,6 +41,12 @@ stdenv.mkDerivation (finalAttrs: {
       url = "https://gitlab.archlinux.org/archlinux/packaging/packages/glew/-/raw/ca08ff5d4cd3548a593eb1118d0a84b0c3670349/egl+glx.patch?inline=false";
       hash = "sha256-IG3FPhhaor1kshEH3Kr8yzIHqBhczRwCqH7ZeDwlzGE=";
     })
+
+    # cmake 4 compatibility
+    (fetchpatch {
+      url = "https://github.com/nigels-com/glew/commit/a4d8b2a2a30576eb1b984ba5d573702acfc5b92e.diff";
+      hash = "sha256-S6Om0A4y5po2rHl8OXcue2zOcBpCmBZYvf10LfKEYfI=";
+    })
   ];
 
   nativeBuildInputs = [ cmake ];
@@ -80,7 +86,7 @@ stdenv.mkDerivation (finalAttrs: {
   meta = with lib; {
     description = "OpenGL extension loading library for C/C++";
     homepage = "https://glew.sourceforge.net/";
-    license = with licenses; [
+    license = with lib.licenses; [
       # modified bsd
       free
       mit
@@ -88,7 +94,7 @@ stdenv.mkDerivation (finalAttrs: {
     ]; # For full details, see https://github.com/nigels-com/glew#copyright-and-licensing
     pkgConfigModules = [ "glew" ];
     platforms =
-      with platforms;
+      with lib.platforms;
       if enableEGL then subtractLists darwin mesa.meta.platforms else mesa.meta.platforms;
   };
 })
